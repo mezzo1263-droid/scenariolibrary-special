@@ -8,50 +8,236 @@
     <title>Scenario Library 特設サイト</title>
 
     <style>
+        /* 全体設定 */
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            background-color: #191611;
-            color: #e5d2ae;
-            font-family: Georgia, "Yu Mincho", serif;
+            margin: 0;
+            color: #f0e2c6;
+            font-family: Georgia, "Yu Mincho",
+                         "Hiragino Mincho ProN", serif;
             text-align: center;
-            padding: 60px 20px;
+            background-color: #191611;
         }
 
+        /* 背景画像 */
+        .background {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(
+                    rgba(10, 7, 4, 0.55),
+                    rgba(10, 7, 4, 0.65)
+                ),
+                url("background.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* メインコンテンツ */
+        .container {
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 24px 30px;
+        }
+
+        /* 声劇 */
+        .subtitle {
+            font-size: 18px;
+            letter-spacing: 8px;
+            margin: 0 0 12px;
+            text-shadow: 0 2px 8px #000;
+        }
+
+        /* Scenario Library */
         h1 {
-            font-size: 36px;
-            letter-spacing: 3px;
-        }
-
-        h2 {
-            font-size: 24px;
+            font-size: clamp(30px, 6vw, 64px);
             font-weight: normal;
+            letter-spacing: 2px;
+            margin: 0;
+            text-shadow: 0 3px 12px #000;
         }
 
-        .message {
-            margin: 50px 0;
-            line-height: 2;
+        /* タイトル下の装飾線 */
+        .ornament {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: min(420px, 85%);
+            margin: 26px auto 55px;
+            color: #c5a46d;
         }
 
+        .ornament::before,
+        .ornament::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(
+                to right,
+                transparent,
+                #c5a46d,
+                transparent
+            );
+        }
+
+        /* TITLE */
+        h2 {
+            font-size: 20px;
+            font-weight: normal;
+            letter-spacing: 7px;
+            margin: 0 0 28px;
+            text-shadow: 0 2px 8px #000;
+        }
+
+        /* ボタンの配置 */
+        .title-menu {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        /* ボタンのデザイン */
+        .title-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-height: 72px;
+            padding: 16px 8px;
+
+            background: rgba(20, 14, 9, 0.85);
+            border: 1px solid #b99a62;
+            color: #f0e2c6;
+
+            font-family: inherit;
+            font-size: 20px;
+            letter-spacing: 3px;
+            text-decoration: none;
+
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* ボタンの内側の枠 */
+        .title-button::before {
+            content: "";
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(185, 154, 98, 0.5);
+            pointer-events: none;
+        }
+
+        /* ボタンに触れたとき */
+        .title-button:hover,
+        .title-button:focus-visible,
+        .title-button:active {
+            background: rgba(100, 72, 32, 0.85);
+            border-color: #f1d59a;
+            color: #fff4dc;
+            box-shadow: 0 0 20px rgba(220, 180, 100, 0.35);
+        }
+
+        /* コピーライト */
         footer {
             margin-top: 80px;
             font-size: 12px;
-            opacity: 0.6;
+            letter-spacing: 1px;
+            color: #c4b397;
+            text-shadow: 0 2px 6px #000;
+        }
+
+        /* スマートフォン用 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 20px 25px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .ornament {
+                margin-bottom: 40px;
+            }
+
+            .title-menu {
+                gap: 14px;
+            }
+
+            .title-button {
+                min-height: 62px;
+                font-size: 17px;
+                letter-spacing: 2px;
+            }
+
+            footer {
+                margin-top: 60px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <h1>Scenario Library</h1>
-    <h2>第二冊目 Remake</h2>
+    <div class="background"></div>
 
-    <div class="message">
-        <p>SPECIAL CONTENTS</p>
-        <p>特設サイト準備中</p>
-    </div>
+    <main class="container">
 
-    <footer>
-        © Scenario Library
-    </footer>
+        <p class="subtitle">声劇</p>
+
+        <h1>Scenario Library</h1>
+
+        <div class="ornament">◆</div>
+
+        <h2>TITLE</h2>
+
+        <nav class="title-menu" aria-label="作品一覧">
+
+            <button class="title-button"
+                onclick="comingSoon()">
+                第一冊目
+            </button>
+
+            <button class="title-button"
+                onclick="comingSoon()">
+                第二冊目
+            </button>
+
+            <button class="title-button"
+                onclick="comingSoon()">
+                第三冊目
+            </button>
+
+            <button class="title-button"
+                onclick="comingSoon()">
+                第四冊目
+            </button>
+
+        </nav>
+
+        <footer>
+            © Scenario Library
+        </footer>
+
+    </main>
+
+    <script>
+        function comingSoon() {
+            alert("現在準備中です。");
+        }
+    </script>
 
 </body>
 </html>
